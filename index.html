@@ -1,8 +1,10 @@
+
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>綠天山遊樂園 Green Skymountain Teme Park</title>
 <meta name="description" content="歡迎蒞臨綠天山遊樂園 GreenSkymoutain！以下都是網站自製開發的網路遊戲，歡迎遊玩！">
 <meta name="robots" content="index, follow">
@@ -14,72 +16,295 @@
   box-sizing: border-box;
 }
 
+:root {
+  --green: #046A38;
+  --dark-green: #034D2C;
+  --bright-green: #50C878;
+  --pink: #FF1493;
+  --gold: #DFFF55;
+}
+
 body {
   margin: 0;
-  font-family: sans-serif;
+  font-family: "Microsoft JhengHei", sans-serif;
   text-align: center;
-  color: #000000;
-  background: #046A38;
+  color: #FFFFFF;
+  background: var(--green);
 }
 
 header {
-  padding: 45px 18px;
-  background: #046A38;
+  padding: 38px 16px 28px;
+  background: var(--green);
 }
 
 h1 {
   margin: 0;
-  color: #FF1493;
-  font-size: clamp(28px, 6vw, 44px);
-  font-weight: bold;
+  color: var(--pink);
+  font-size: clamp(28px, 5vw, 44px);
+  text-shadow: 0 0 12px rgba(255,20,147,.35);
 }
 
 .english {
-  margin-top: 14px;
-  color: #FF1493;
-  font-size: 23px;
+  margin-top: 12px;
+  color: var(--pink);
+  font-size: clamp(18px, 3vw, 24px);
   font-weight: bold;
 }
 
 main {
-  width: min(920px, 92%);
-  margin: 25px auto;
+  width: min(1500px, 96%);
+  margin: 22px auto;
 }
 
 section {
   margin-bottom: 22px;
-  padding: 25px 18px;
-  background: #034D2C;
-  border: 2px solid #50C878;
+  padding: 24px 16px;
+  background: var(--dark-green);
+  border: 2px solid var(--bright-green);
   border-radius: 18px;
 }
 
 .intro {
-  color: #000000;
-  font-size: 19px;
+  color: #FFFFFF;
+  font-size: 18px;
   line-height: 2;
 }
 
 h2 {
-  color: #FF1493;
+  color: var(--pink);
   font-size: 24px;
+}
+
+h3 {
+  color: #FFFFFF;
+}
+
+a {
+  color: #B8FFD0;
+}
+
+.clock {
+  font-size: clamp(17px, 3vw, 25px);
+  font-weight: bold;
+  line-height: 1.9;
+}
+
+.today-status {
+  margin-top: 12px;
+  color: #FFFFFF;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.calendar-title {
+  margin: 8px 0 18px;
+  color: #FFFFFF;
+  font-size: clamp(22px, 3vw, 30px);
+}
+
+.calendar-note {
+  line-height: 1.9;
+  font-size: 14px;
+}
+
+.legend {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  margin: 18px auto;
+  line-height: 1.8;
+  font-size: 14px;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.legend-color {
+  display: inline-block;
+  width: 17px;
+  height: 17px;
+  border-radius: 4px;
+  border: 1px solid rgba(255,255,255,.5);
+}
+
+.legend-work {
+  background: #50C878;
+}
+
+.legend-holiday {
+  background: #FFB6D9;
+}
+
+.legend-today {
+  background: var(--gold);
+  box-shadow: 0 0 9px var(--gold);
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 12px;
+  align-items: start;
+}
+
+.month {
+  min-width: 0;
+  padding: 9px 5px;
+  border: 1px solid #50C878;
+  border-radius: 12px;
+  background: #023F25;
+}
+
+.month h3 {
+  margin: 4px 0 9px;
+  color: #FFFFFF;
+  font-size: 17px;
+}
+
+.weekdays,
+.days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 2px;
+}
+
+.weekday {
+  min-width: 0;
+  padding: 4px 0;
+  color: #FFFFFF;
+  font-size: 9px;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+  border-radius: 4px;
+}
+
+.day {
+  position: relative;
+  min-width: 0;
+  min-height: 35px;
+  padding: 4px 1px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 1px;
+  color: #FFFFFF;
+  background: rgba(255,255,255,.07);
+  border: 1px solid transparent;
+  border-radius: 5px;
+  font-size: 11px;
+  line-height: 1.2;
+}
+
+.day.empty {
+  background: transparent;
+  border-color: transparent;
+}
+
+.day.work {
+  background: #50C878;
+  color: #06391F;
+}
+
+.day.holiday {
+  background: #FFB6D9;
+  color: #65103D;
+}
+
+.day.unknown {
+  background: rgba(255,255,255,.07);
+  color: #FFFFFF;
+}
+
+/* 只有當月今天所在的星期欄顯示金綠光 */
+.weekday.today-column,
+.day.today-column {
+  background: linear-gradient(180deg, #F5FFB0, #C8F542);
+  color: #173900;
+  border-color: #FFFFFF;
+  box-shadow:
+    0 0 5px #DFFF55,
+    0 0 11px rgba(223,255,85,.8);
+  position: relative;
+  z-index: 1;
+}
+
+/* 今天日期格加強金綠光 */
+.day.today {
+  background: #E9FF55 !important;
+  color: #153800 !important;
+  border: 2px solid #FFFFFF;
+  font-weight: 900;
+  box-shadow:
+    0 0 7px #FFFFFF,
+    0 0 15px #DFFF55,
+    0 0 25px rgba(223,255,85,.95);
+  transform: scale(1.04);
+  z-index: 3;
+}
+
+.day .typhoon-icon {
+  font-size: 12px;
+  line-height: 1;
+}
+
+.calendar-message {
+  margin: 16px auto 4px;
+  padding: 12px;
+  border: 1px dashed #50C878;
+  border-radius: 10px;
+  line-height: 1.8;
+  font-size: 14px;
+}
+
+.typhoon-panel {
+  display: none;
+  margin: 20px auto 0;
+  padding: 15px;
+  background: #5B153D;
+  border: 2px solid #FFB6D9;
+  border-radius: 12px;
+  line-height: 1.8;
+}
+
+.typhoon-panel h3 {
+  color: #FFD5E9;
+}
+
+.typhoon-photo {
+  display: block;
+  width: min(420px, 100%);
+  height: auto;
+  margin: 12px auto;
+  border: 2px solid #FFB6D9;
+  border-radius: 10px;
+}
+
+.typhoon-caption {
+  font-size: 12px;
+  color: #FFFFFF;
 }
 
 .number {
   margin: 12px 0;
-  color: #000000;
+  color: #FFFFFF;
   font-size: 36px;
   font-weight: bold;
 }
 
 .note {
-  color: #000000;
+  color: #FFFFFF;
   font-size: 14px;
+  line-height: 1.8;
 }
 
 .game {
   padding: 24px 12px;
-  color: #000000;
+  color: #FFFFFF;
   border: 2px dashed #50C878;
   border-radius: 14px;
   line-height: 1.8;
@@ -87,9 +312,70 @@ h2 {
 
 footer {
   padding: 25px 12px;
-  color: #000000;
-  background: #046A38;
+  color: #FFFFFF;
+  background: var(--green);
   line-height: 1.8;
+}
+
+/* 平板：每排三個月份 */
+@media (max-width: 1100px) {
+  .calendar-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* 手機：每排兩個月份 */
+@media (max-width: 650px) {
+  main {
+    width: 98%;
+  }
+
+  section {
+    padding: 18px 8px;
+  }
+
+  .calendar-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+  }
+
+  .month {
+    padding: 7px 3px;
+  }
+
+  .month h3 {
+    font-size: 15px;
+  }
+
+  .weekday {
+    font-size: 8px;
+    padding: 3px 0;
+  }
+
+  .day {
+    min-height: 31px;
+    font-size: 10px;
+  }
+}
+
+/* 極窄手機：每排一個月份 */
+@media (max-width: 360px) {
+  .calendar-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .month {
+    padding: 10px;
+  }
+
+  .weekday {
+    font-size: 11px;
+  }
+
+  .day {
+    min-height: 36px;
+    font-size: 12px;
+  }
 }
 </style>
 </head>
@@ -98,9 +384,7 @@ footer {
 
 <header>
   <h1>綠天山遊樂園</h1>
-  <div class="english">
-    Green Skymountain Teme Park
-  </div>
+  <div class="english">Green Skymountain Teme Park</div>
 </header>
 
 <main>
@@ -110,12 +394,76 @@ footer {
 </section>
 
 <section>
+  <h2>臺北標準時間</h2>
+  <div class="clock" id="taipei-clock">時間載入中</div>
+  <div class="today-status" id="today-status">今日日期資料載入中</div>
+</section>
+
+<section>
+  <h2>年度政府機關辦公日曆</h2>
+  <div class="calendar-title" id="calendar-title">年度月曆載入中</div>
+
+  <div class="legend">
+    <div class="legend-item">
+      <span class="legend-color legend-work"></span>
+      <span>青綠色＝上班日</span>
+    </div>
+    <div class="legend-item">
+      <span class="legend-color legend-holiday"></span>
+      <span>淡粉紅色＝放假日</span>
+    </div>
+    <div class="legend-item">
+      <span class="legend-color legend-today"></span>
+      <span>金綠光＝當月今天所在星期欄</span>
+    </div>
+    <div class="legend-item">
+      <span>🌹＝今天</span>
+    </div>
+    <div class="legend-item">
+      <span>🌀＝颱風停止上班上課</span>
+    </div>
+  </div>
+
+  <div class="calendar-grid" id="calendar-grid"></div>
+
+  <div class="calendar-message" id="calendar-message">
+    正在讀取年度官方行事曆資料。
+  </div>
+
+  <div class="typhoon-panel" id="typhoon-panel">
+    <h3>🌀 颱風停止上班上課</h3>
+    <div id="typhoon-details"></div>
+
+    <img
+      class="typhoon-photo"
+      src="https://commons.wikimedia.org/wiki/Special:FilePath/Typhoon_Tip_and_Typhoon_Sarah_(1979).png"
+      alt="固定颱風衛星照片示意"
+      loading="lazy">
+
+    <div class="typhoon-caption">
+      固定衛星照片示意，並非當日即時衛星影像。
+    </div>
+  </div>
+
+  <p class="calendar-note">
+    日曆資料以行政院人事行政總處正式公告為準。
+    政府行政機關辦公日曆適用政府行政機關公務人員；
+    公營事業原則比照，民間企業依勞動基準法及相關規定辦理。
+  </p>
+
+  <p>
+    <a href="https://www.dgpa.gov.tw/" target="_blank" rel="noopener">
+      行政院人事行政總處－政府行政機關辦公日曆表
+    </a>
+  </p>
+</section>
+
+<section>
   <h2>今日拜訪人次</h2>
   <div class="number" id="today-visits">統計設定中</div>
 
   <h2>創立至今拜訪人次</h2>
   <div class="number" id="total-visits">統計設定中</div>
-
   <div class="note">網站拜訪人次統一統計</div>
 </section>
 
@@ -133,6 +481,292 @@ footer {
   綠天山遊樂園 Green Skymountain Teme Park<br>
   歡迎大家蒞臨遊玩！
 </footer>
+
+<script>
+const taipeiFormatter = new Intl.DateTimeFormat("en-CA", {
+  timeZone: "Asia/Taipei",
+  year: "numeric",
+  month: "2-digit",
+  day: "2-digit"
+});
+
+function getTaipeiDateParts() {
+  const parts = new Intl.DateTimeFormat("en-US", {
+    timeZone: "Asia/Taipei",
+    year: "numeric",
+    month: "numeric",
+    day: "numeric",
+    weekday: "long",
+    hour: "numeric",
+    minute: "2-digit",
+    second: "2-digit",
+    hour12: true
+  }).formatToParts(new Date());
+
+  const result = {};
+  parts.forEach(part => {
+    result[part.type] = part.value;
+  });
+  return result;
+}
+
+function getTaipeiDateKey() {
+  return taipeiFormatter.format(new Date());
+}
+
+function getWeekdayIndex(date) {
+  return (date.getDay() + 6) % 7;
+}
+
+let officialDates = {};
+let typhoonItems = [];
+
+function updateClock() {
+  const parts = getTaipeiDateParts();
+
+  const year = Number(parts.year);
+  const month = Number(parts.month);
+  const day = Number(parts.day);
+
+  document.getElementById("taipei-clock").textContent =
+    `西元 ${year} 年（民國 ${year - 1911} 年）` +
+    `　${month} 月 ${day} 日` +
+    `　${parts.weekday}` +
+    `　${parts.dayPeriod} ${parts.hour}:${parts.minute}:${parts.second}`;
+
+  renderCalendar();
+}
+
+function findTyphoon(dateString) {
+  return typhoonItems.find(item => item.date === dateString);
+}
+
+function renderCalendar() {
+  const parts = getTaipeiDateParts();
+
+  const year = Number(parts.year);
+  const currentMonth = Number(parts.month) - 1;
+  const todayString = getTaipeiDateKey();
+
+  const todayDate = new Date(
+    Date.UTC(year, currentMonth, Number(parts.day), 0, 0, 0)
+  );
+
+  const todayWeekday = getWeekdayIndex(todayDate);
+
+  document.getElementById("calendar-title").textContent =
+    `西元 ${year} 年（民國 ${year - 1911} 年）`;
+
+  const grid = document.getElementById("calendar-grid");
+  grid.innerHTML = "";
+
+  for (let month = 0; month < 12; month++) {
+    const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+    const firstDay = new Date(Date.UTC(year, month, 1));
+    const firstWeekday = getWeekdayIndex(firstDay);
+
+    const monthBox = document.createElement("div");
+    monthBox.className = "month";
+
+    const heading = document.createElement("h3");
+    heading.textContent = `${month + 1} 月`;
+    monthBox.appendChild(heading);
+
+    const weekdays = document.createElement("div");
+    weekdays.className = "weekdays";
+
+    const weekNames = [
+      "星期一", "星期二", "星期三",
+      "星期四", "星期五", "星期六", "星期日"
+    ];
+
+    weekNames.forEach((name, index) => {
+      const cell = document.createElement("div");
+      cell.className = "weekday";
+      cell.textContent = name;
+
+      /* 只有當月才標示今天所在星期欄 */
+      if (month === currentMonth && index === todayWeekday) {
+        cell.classList.add("today-column");
+      }
+
+      weekdays.appendChild(cell);
+    });
+
+    monthBox.appendChild(weekdays);
+
+    const days = document.createElement("div");
+    days.className = "days";
+
+    for (let i = 0; i < firstWeekday; i++) {
+      const empty = document.createElement("div");
+      empty.className = "day empty";
+      days.appendChild(empty);
+    }
+
+    for (let day = 1; day <= daysInMonth; day++) {
+      const currentDate = new Date(Date.UTC(year, month, day));
+      const key =
+        `${year}-${String(month + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+
+      const weekday = getWeekdayIndex(currentDate);
+
+      const cell = document.createElement("div");
+      cell.className = "day";
+
+      const official = officialDates[key];
+      const typhoon = findTyphoon(key);
+
+      if (official && official.type === "work") {
+        cell.classList.add("work");
+      } else if (official && official.type === "holiday") {
+        cell.classList.add("holiday");
+      } else {
+        cell.classList.add("unknown");
+      }
+
+      /* 只有當月今天所在的星期欄整欄發光 */
+      if (month === currentMonth && weekday === todayWeekday) {
+        cell.classList.add("today-column");
+      }
+
+      /* 今天日期格另外加強金綠光 */
+      if (key === todayString) {
+        cell.classList.add("today");
+      }
+
+      const number = document.createElement("span");
+      number.textContent = day;
+      cell.appendChild(number);
+
+      if (key === todayString) {
+        const rose = document.createElement("span");
+        rose.textContent = "🌹";
+        cell.appendChild(rose);
+      }
+
+      if (typhoon) {
+        const icon = document.createElement("span");
+        icon.className = "typhoon-icon";
+        icon.textContent = "🌀";
+        cell.appendChild(icon);
+        cell.title = "颱風停止上班上課";
+      } else if (official && official.name) {
+        cell.title = official.name;
+      }
+
+      days.appendChild(cell);
+    }
+
+    monthBox.appendChild(days);
+    grid.appendChild(monthBox);
+  }
+
+  const todayOfficial = officialDates[todayString];
+  const todayTyphoon = findTyphoon(todayString);
+  const status = document.getElementById("today-status");
+
+  if (todayTyphoon) {
+    status.textContent = "🌀 颱風停止上班上課";
+  } else if (todayOfficial && todayOfficial.type === "holiday") {
+    status.textContent =
+      `今日放假日：${todayOfficial.name || "官方公告放假日"}`;
+  } else if (todayOfficial && todayOfficial.type === "work") {
+    status.textContent = "今日為上班日";
+  } else {
+    status.textContent = "今日上班／放假資料尚未取得官方資料";
+  }
+
+  const message = document.getElementById("calendar-message");
+
+  if (Object.keys(officialDates).length === 0) {
+    message.textContent =
+      "年度官方行事曆資料尚未匯入，請以人事行政總處正式公告為準。";
+  } else {
+    message.textContent =
+      "已讀取年度行事曆資料；未標示的日期不代表已確認為上班日或放假日。";
+  }
+
+  renderTyphoonPanel();
+}
+
+function renderTyphoonPanel() {
+  const panel = document.getElementById("typhoon-panel");
+  const details = document.getElementById("typhoon-details");
+
+  const todayString = getTaipeiDateKey();
+  const todayTyphoon = findTyphoon(todayString);
+
+  if (!todayTyphoon) {
+    panel.style.display = "none";
+    details.textContent = "";
+    return;
+  }
+
+  panel.style.display = "block";
+
+  const areas = Array.isArray(todayTyphoon.areas)
+    ? todayTyphoon.areas.join("、")
+    : "公告地區資料待確認";
+
+  const period = todayTyphoon.period
+    ? `；公告時段：${todayTyphoon.period}`
+    : "";
+
+  details.textContent =
+    `${todayString}　颱風停止上班上課` +
+    `；公告地區：${areas}${period}`;
+}
+
+async function loadCalendarData() {
+  try {
+    const response = await fetch("./calendar-data.json", {
+      cache: "no-store"
+    });
+
+    if (!response.ok) {
+      throw new Error("年度行事曆資料尚未建立");
+    }
+
+    const data = await response.json();
+    officialDates = data.dates || {};
+  } catch (error) {
+    officialDates = {};
+    console.warn("年度官方行事曆尚未載入：", error);
+  }
+
+  renderCalendar();
+}
+
+async function loadTyphoonData() {
+  try {
+    const response = await fetch("/api/typhoon", {
+      cache: "no-store"
+    });
+
+    if (!response.ok) {
+      throw new Error("颱風公告資料尚未建立");
+    }
+
+    const data = await response.json();
+    typhoonItems = data.items || [];
+  } catch (error) {
+    typhoonItems = [];
+    console.warn("颱風停止上班上課資料尚未載入：", error);
+  }
+
+  renderCalendar();
+}
+
+updateClock();
+loadCalendarData();
+loadTyphoonData();
+
+setInterval(updateClock, 1000);
+setInterval(loadCalendarData, 60 * 60 * 1000);
+setInterval(loadTyphoonData, 5 * 60 * 1000);
+</script>
 
 </body>
 </html>
