@@ -63,7 +63,17 @@ section {
   border: 2px solid var(--bright-green);
   border-radius: 18px;
 }
+/* 網路遊戲專區移到月曆上方 */
+main {
+  display: flex;
+  flex-direction: column;
+}
 
+main > section:nth-of-type(1) { order: 1; }
+main > section:nth-of-type(2) { order: 2; }
+main > section:nth-of-type(3) { order: 4; }
+main > section:nth-of-type(4) { order: 5; }
+main > section:nth-of-type(5) { order: 3; }
 .intro {
   color: #FFFFFF;
   font-size: 18px;
